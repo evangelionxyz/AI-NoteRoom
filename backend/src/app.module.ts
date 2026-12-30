@@ -14,7 +14,7 @@ import { NotesModule } from './notes/notes.module';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: [resolve(process.cwd(), '../.env'), resolve(process.cwd(), '.env')],
-      ignoreEnvFile: process.env.VERCEL === '1',
+
       validate: (config: Record<string, string | undefined>) => {
         if (config.NODE_ENV === 'production') {
           const required = ['DATABASE_URL', 'GOOGLE_GEMINI_API', 'JWT_SECRET', 'APP_ACCESS_CODE', 'CORS_ORIGIN'];

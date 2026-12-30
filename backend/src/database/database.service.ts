@@ -1,6 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { attachDatabasePool } from '@vercel/functions';
 import { Pool, type QueryResult, type QueryResultRow } from 'pg';
 
 @Injectable()
@@ -16,7 +15,6 @@ export class DatabaseService implements OnModuleDestroy {
       connectionTimeoutMillis: 10_000,
     });
 
-    if (process.env.VERCEL === '1') attachDatabasePool(this.pool);
     this.pool.on('error', (error: Error) => this.logger.error(`PostgreSQL pool error: ${error.message}`));
   }
 
